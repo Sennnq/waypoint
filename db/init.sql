@@ -1,0 +1,3 @@
+CREATE TABLE users (id SERIAL PRIMARY KEY, name VARCHAR(100), role VARCHAR(50));
+CREATE TABLE projects (id SERIAL PRIMARY KEY, name VARCHAR(100), manager_id INTEGER REFERENCES users(id));
+CREATE TABLE tasks (id SERIAL PRIMARY KEY, project_id INTEGER REFERENCES projects(id), status VARCHAR(50));
