@@ -1,0 +1,134 @@
+/*=============== АВТОРИЗАЦИЯ ============== */
+
+/* Основной контейнер страницы — центрирует содержимое */
+.main {
+    position: relative;
+    display: flex;
+    align-items: center;     /* Центрирование по вертикали */
+    justify-content: center; /* Центрирование по горизонтали */
+    padding: 0;
+    background-color: var(--bg-page);
+    min-height: calc(100vh - 110px); /* Минус высота шапки */
+}
+
+/* Секция авторизации — обёртка для контента */
+.auth-section {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Контейнер формы и плашки — центрирует внутренние элементы */
+.auth-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+    padding: 2rem;
+    box-sizing: border-box;
+}
+
+/* Оранжевая плашка (левый элемент дизайна) */
+.login-bg {
+    width: 270px;
+    height: 430px;
+    margin-top: 80px;
+    transform: translate(-50px, 10px);
+    background-color: #f65700;          /* Оранжевый фон */
+    border-top-right-radius: 60px;      /* Верхний правый угол */
+    border-bottom-right-radius: 60px;   /* Нижний правый угол */
+    z-index: 0;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    margin: 0 auto;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    position: relative;
+}
+
+/* Текст "LOGIN" на оранжевой плашке */
+.login-text {
+    font-size: 28px;
+    font-weight: 500;
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 2%;
+    font-family: 'Gotham Medium', 'Open Sans', sans-serif;
+    position: absolute;
+    top: 30px;
+    left: 20px;
+    white-space: nowrap;
+    max-width: calc(100% - 60px);
+}
+
+/* Форма входа (над оранжевой плашкой) */
+.login-form {
+    width: 350px;
+    height: 235px;
+    background-color: var(--bg-input);  /* Тёмно-серый фон */
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    z-index: 1;
+    transform: translate(100px, -325px);
+    margin: 0 auto;
+}
+
+/* Поля ввода в форме */
+.login-form input {
+    width: 100%;
+    padding: 12px;
+    border: 1.5px solid var(--accent); /* Оранжевая обводка */
+    border-radius: 13px;
+    font-family: 'Gotham Book', 'Open Sans', sans-serif;
+    font-size: 16px;
+    background-color: var(--bg-input);
+    color: var(--text-light); /* Белый текст */
+    outline: none;
+    margin-bottom: 10px;
+}
+
+/* Текст-подсказка в полях («Телефон», «Пароль») */
+.login-form input::placeholder {
+    color: rgba(255, 255, 255, 0.405);
+}
+
+/* Кнопка «Войти» */
+.login-form button {
+    width: 100%;
+    padding: 14px;
+    background-color: var(--accent); /* Оранжевый фон */
+    color: var(--text-dark);          /* Тёмно-серый текст */
+    border: none;
+    border-radius: 14px;
+    font-family: 'Gotham Medium', 'Open Sans', sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+/* Эффект при наведении на кнопку */
+.login-form button:hover {
+    opacity: 0.9;
+}
+
+/* Сообщение об ошибке (изначально скрыто) */
+#error-message {
+    color: #f65700;
+    font-size: 1.0rem;
+    margin-top: 2.0rem;
+    padding: 0.5rem;
+    background: rgba(0, 0, 0, 0.8);
+    border-radius: 7px;
+    text-align: center;
+    display: none;
+}

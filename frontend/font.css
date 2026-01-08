@@ -1,0 +1,20 @@
+@font-face {
+    font-family: 'Gotham Book';
+    src: url('font/gotham_book.otf') format('opentype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Gotham Medium';
+    src: url('font/gotham_medium.otf') format('opentype');
+    font-weight: 500;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Gotham Bold';
+    src: url('font/gotham-bold.otf') format('opentype');
+    font-weight: bold;
+    font-style: normal;
+}

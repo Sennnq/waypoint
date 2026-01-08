@@ -1,0 +1,27 @@
+/*=============== ГЛОБАЛЬНЫЕ СТИЛИ ============== */
+
+/* Цвета и настройки по умолчанию */
+:root {
+    --bg-page: #ffffff;     /* Фон страницы */
+    --bg-input: #1d1d1b;    /* Фон форм/полей */
+    --accent: #f65700;      /* Акцентный цвет (кнопки, обводки) */
+    --text-dark: #1d1d1b;   /* Основной текст */
+    --text-light: #ffffff;  /* Текст на тёмных/оранжевых фонах */
+}
+
+/* Универсальный сброс отступов и box-sizing */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Ширина = содержимое + padding + border */
+}
+
+/* Стили всей страницы */
+body {
+    background-color: var(--bg-page);      /* Белый фон */
+    color: var(--text-dark);               /* Тёмно-серый текст */
+    font-family: 'Gotham', 'Open Sans', sans-serif; /* Шрифты */
+    line-height: 1.6;                      /* Межстрочный интервал */
+    padding: 0;
+    margin: 0;
+}

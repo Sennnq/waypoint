@@ -1,0 +1,8 @@
+{
+  "name": "waypoint-frontend",
+  "version": "1.0.0",
+  "scripts": {
+    "build": "echo 'Frontend built: Waypoint ready' && mkdir -p dist"
+  },
+  "devDependencies": {}
+}

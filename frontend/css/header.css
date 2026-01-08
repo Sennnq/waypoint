@@ -1,0 +1,97 @@
+/*=============== ШАПКИ ============== */
+/* Шапка страницы: логотип слева, меню по центру, иконки справа */
+.main-header {
+    display: grid;                  /* Используем Grid для трёх колонок */
+    grid-template-columns: auto 1fr auto; /* Лево — по содержимому, центр — растягивается, право — по содержимому */
+    align-items: center;            /* Вертикальное центрирование */
+    padding: 10px 20px;             /* Внутренние отступы */
+    background-color: var(--bg-page); /* Белый фон */
+    width: 100%;                    /* На всю ширину */
+}
+
+/* Логотип — в первой колонке, прижат к левому краю */
+.logo-container {
+    justify-self: start;            /* Прижимаем к левому краю ячейки */
+    grid-column: 1;                 /* Первая колонка */
+}
+
+/* Размер логотипа */
+.logo-img {
+    width: 75px;
+    height: 75px;
+    vertical-align: middle;         /* Вертикальное выравнивание */
+}
+
+/* Навигация — во второй колонке, по центру */
+.main-nav {
+    grid-column: 2;                 /* Вторая колонка */
+    display: flex;                  /* Горизонтальное расположение ссылок */
+    justify-self: center;           /* Центрируем в ячейке */
+    min-width: 800px;               /* Минимальная ширина, чтобы не сжималась */
+}
+
+/* Отступ между ссылками (все, кроме последней) */
+.nav-link:not(:last-child) {
+    margin-right: 300px;            /* Большой отступ для равномерного распределения */
+}
+
+/* Стили ссылок навигации */
+.nav-link {
+    text-decoration: none;          /* Убираем подчёркивание */
+    color: var(--text-dark);        /* Тёмно-серый текст */
+    font-family: 'Gotham Book', 'Open Sans', sans-serif;
+    font-size: 20px;
+    text-transform: uppercase;      /* Заглавные буквы */
+    transition: color 0.3s ease;    /* Плавная смена цвета */
+    flex: 1;                        /* Равномерное распределение ширины */
+    text-align: center;             /* Текст по центру */
+}
+
+/* Активная ссылка — жирный шрифт */
+.nav-link.active {
+    font-weight: bold;
+}
+
+/* Ссылка при наведении — оранжевый цвет */
+.nav-link:hover {
+    color: var(--accent);
+}
+
+/* Правая часть шапки: профиль + бургер */
+.header-right {
+    grid-column: 3;                 /* Третья колонка */
+    display: flex;                  /* Горизонтальное расположение */
+    align-items: center;            /* По вертикали — по центру */
+    gap: 5px;                       /* Расстояние между иконками */
+    justify-self: end;              /* Прижимаем к правому краю */
+    height: 100%;
+}
+
+/* Иконка профиля — круглая, с аватаром */
+.profile-icon {
+    line-height: 30px;              /* Высота строки = высоте иконки */
+    width: 30px;
+    height: 30px;
+    background-image: url('ava.svg'); /* Изображение аватара */
+    background-size: contain;       /* Масштабируем, чтобы поместилось */
+    background-repeat: no-repeat;   /* Без повторов */
+    background-position: center;    /* По центру */
+    margin-left: 0;
+}
+
+/* Контейнер бургер-меню */
+.menu-toggle {
+    cursor: pointer;                /* Курсор-рука */
+    display: flex;
+    align-items: center;            /* Центрируем иконку вертикально */
+    justify-content: center;        /* Центрируем иконку горизонтально */
+    height: 30px;                   /* Стандартная высота под иконки */
+}
+
+/* Иконка бургера */
+.menu-icon {
+    width: 30px;
+    height: 30px;
+    vertical-align: middle;
+    object-fit: contain;            /* Корректное масштабирование SVG/PNG */
+}

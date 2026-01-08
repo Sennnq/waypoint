@@ -1,0 +1,196 @@
+/*=============== СЕКЦИЯ КАНБАН ДОСКА ============== */
+
+/* Секция канбан-доски — почти на всю высоту окна */
+.kanban-section {
+    width: 100%;
+    min-height: calc(100vh - 110px);
+    padding: 20px;
+    display: block;
+    background-color: var(--bg-page);
+}
+
+/* Контейнер содержимого */
+.kanban-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    padding: 20px 0;
+}
+
+/* Контейнер колонок («Назначена», «В работе» и т.д.) */
+.columns-container-kanban {
+    display: flex;
+    gap: 50px;
+    width: 100%;
+    max-width: 1400px;
+    justify-content: center;
+    padding: 20px 40px;
+    flex: 1;
+    min-height: 600px;
+}
+
+/* Одна колонка */
+.column-kanban {
+    width: 280px;
+    min-height: 600px;
+    background-color: #f2f2f2;
+    border-radius: 20px;
+    padding: 25px 20px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    border: none;
+}
+
+/* Заголовок колонки */
+.column-kanban h2 {
+    font-weight: 400;
+    font-size: 18px;
+    color: #f65700;
+    margin-bottom: 15px;
+    position: relative;
+    padding-bottom: 10px;
+    text-align: center;
+}
+
+/* Оранжевая линия под заголовком */
+.column-kanban h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background-color: #f65700;
+    box-shadow: 0 2px 8px rgba(166, 138, 95, 0.3);
+}
+
+/* Контейнер карточек в колонке */
+.column-body-kanban {
+    min-height: 50px;
+}
+
+/* Кнопки «+» внизу колонок */
+.create-task-btn-kanban,
+.in_progress-btn-kanban,
+.review-btn-kanban {
+    background-color: rgba(249, 2, 2, 0.63);
+    border: none;
+    color: rgba(249, 2, 2, 0.63);
+    font-size: 36px;
+    font-weight: 300;
+    cursor: pointer;
+    padding: 10px 30px;
+    margin: 0;
+    line-height: 1;
+    font-family: 'Gotham Book', 'Open Sans', sans-serif;
+    transition: all 0.2s ease;
+    outline: none;
+    display: inline-block !important;
+    user-select: none;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+/* Эффект при наведении на «+» */
+.create-task-btn-kanban:hover,
+.in_progress-btn-kanban:hover,
+.review-btn-kanban:hover {
+    color: rgba(67, 66, 66, 0.63);
+    transform: scale(1.1);
+}
+
+/* Эффект при нажатии на «+» */
+.create-task-btn-kanban:active,
+.in_progress-btn-kanban:active,
+.review-btn-kanban:active {
+    transform: scale(0.95);
+}
+
+/* Контейнер для кнопки «+» (внизу колонки) */
+.button-kanban {
+    justify-content: center;
+    align-items: center;
+    margin-top: 10em auto 2em;
+    padding: 20px 0;
+    width: 100%;
+    z-index: 1001;
+    position: relative;
+    display: flex !important;
+    visibility: visible !important;
+}
+
+/* === Карточки задач в канбане === */
+.kanban-task-card {
+    background-color: #F6570063;
+    border-radius: 20px;
+    padding: 1rem;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    margin-bottom: 0.75rem;
+}
+
+.kanban-task-card:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.kanban-task-card h3 {
+    margin: 0 0 0.5rem 0;
+    font-family: 'Gotham Medium', sans-serif;
+    font-size: 1rem;
+    color: #000000;
+}
+
+.kanban-task-card p {
+    margin: 0 0 0.75rem 0;
+    font-size: 0.9rem;
+    color: #000000;
+    font-family: 'Gotham Book', sans-serif;
+}
+
+.kanban-task-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+    color: #5b5f64;
+}
+
+/* Контейнер заголовка карточки (для кнопки редактирования) */
+.kanban-card-header {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 0.5rem;
+}
+
+/* Кнопка редактирования */
+.kanban-edit-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.25rem;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.kanban-edit-btn:hover {
+    background-color: #f1f3f5;
+}
+
+/* Иконка карандаша (повтор — для независимости модуля) */
+.pencil-icon {
+    width: 16px;
+    height: 16px;
+    filter: invert(50%);
+}
+
+.kanban-edit-btn:hover .pencil-icon {
+    filter: invert(30%);
+}

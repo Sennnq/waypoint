@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="ru"><!-- язык страницы -->
+<head><!--  голова. содержит инфу которую юзер не видит  -->
+    <meta charset="UTF-8"><!--кодировка UTF-8 — поддерживает все символы (кириллица, эмодзи, спецсимволы). без этого — кракозябры -->
+    <!-- 
+    Viewport — адаптивность для мобильных. 
+    width=device-width — ширина страницы = ширине экрана устройства. 
+    initial-scale=1.0 — без начального масштабирования.
+    -->
+    <link rel="icon" type="image/svg+xml" href="logo3.svg">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 
+    Заголовок вкладки браузера. Показывается в закладках и результатах поиска.
+    -->
+    <title>Waypoint</title>
+    <link rel="stylesheet" href="font.css">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <link rel="stylesheet" href="css/projects.css">
+    <link rel="stylesheet" href="css/create-project.css">
+    <link rel="stylesheet" href="css/tasks.css">
+    <link rel="stylesheet" href="css/create-task.css">
+    <link rel="stylesheet" href="css/kanban.css">
+    <link rel="stylesheet" href="css/profile.css">
+
+    <!-- 4. Модальные/всплывающие элементы -->
+    <link rel="stylesheet" href="css/popup-menu.css"><!--подключаем файл со стилями-->
+</head>
+<body><!-- весь видимый контент страницы, может быть только одна на странице-->
+    <!-- === ГЛАВНАЯ ШАПКА (ВСЕГДА ВИДНА) === -->
+    <header class="main-header">
+        <!-- Логотип — всегда виден -->
+        <div class="logo-container">
+            <img src="Logo2.svg" alt="TAGES" class="logo-img">
+        </div>
+
+        <!-- Навигация — появляется после входа -->
+        <nav class="main-nav" id="main-nav" style="display: none;">
+            <a href="#projects" class="nav-link">Проекты</a>
+            <a href="#tasks" class="nav-link">Задачи</a>
+            <a href="#kanban" class="nav-link">Kanban-доска</a>
+        </nav>
+        <div class="header-right">
+        <!-- Кнопка-аватар для профиля -->
+            <a href="#profile" class="profile-link" aria-label="Мой профиль" title="Мой профиль" style="display:none">
+                <img class="profile-icon" src="ava.svg" alt="Профиль">
+            </a>
+        <!-- Бургер-меню — появляется после входа -->
+        <div class="menu-toggle" id="menu-toggle" style="display: none;">
+            <img src="Menu_3_dots.svg" alt="Меню" class="menu-icon">
+        </div>
+            <!-- === ВСПЛЫВАЮЩЕЕ МЕНЮ С ПРОЕКТАМИ (ПРИ НАЖАТИИ НА БУРГЕР) === -->
+        <div class="popup-menu" id="popup-menu" style="display: none;">
+            <div class="popup-header">
+                <h3>Проекты</h3>
+            </div>      
+                
+            
+                <div class="popup-body">
+                    <ul class="projects-list" id="projects-list">
+                    <!-- Сюда будут добавляться проекты -->
+                    </ul>
+                </div>
+                
+        </div>
+        </div>
+    </header>
+
+    <main class="main"><!-- основной контент-->
+        <section class="auth-section" style="display: none;">
+            <div class="auth-container">
+                <div class="login-bg"><!-- оранжевая плашка-->
+                    <!-- слово "АВТОРИЗАЦИЯ" — крупное, белое, заглавными. обернуто в div, чтобы можно было позиционировать отдельно от фона-->
+                    <div class="login-text">АВТОРИЗАЦИЯ</div>
+                </div>
+                <form class="login-form" style="display: block;"> <!-- форма авторизации -->
+                        <input type="tel" name="phone" placeholder="Телефон*"><!--поле ввода телефона, подсказка - телефон  -->
+                        <input type="password" name="password" placeholder="Пароль*"><!--поле ввода пароля, подсказка - пароль. тип маскирует звездочками  -->
+                        <button type="submit">ВОЙТИ</button> <!-- кнопка отправки формы -->
+                        <div id="error-message" style="color: red; display: none;"></div>
+                </form>
+            </div>
+        </section>
+
+        <section class="projects-section" section id="projects" style="display: none"><!--секция проектов - закрыта -->
+            <main class="projects-body"><!-- контент секции проектов -->
+                <input type="search" placeholder="Поиск..."><!-- строка поиска -->
+                                        <div class="columns-container"> <!--Контейнер с колонками-->
+                        <div class="column" data-status="active"><!-- Карточки активных проектов -->
+                            <h2>Активные проекты</h2>
+                        <div class="column-body"><!--Разделы -->
+                    </div>
+                </div>
+                <div class="column" data-status="in_progress"><!-- Карточки проектов в работе -->
+                    <h2>В процессе работы</h2>
+                    <div class="column-body">
+                    </div>
+                </div>
+                <div class="column" data-status="review"><!-- Карточки на проверке -->
+                    <h2>На проверке</h2>
+                    <div class="column-body">
+                    </div>
+                </div>
+                <div class="column" data-status="done"><!-- Карточки выполненных проектов -->
+                    <h2>Выполнено</h2>
+                    <div class="column-body">
+                    </div>
+                </div>
+                </div>
+                <div>
+                    <button class="create-project-btn">Создать проект</button><!--Кнопка создания проекта -->
+                </div>
+            </main>
+        </section>
+
+        <!-- === СЕКЦИЯ РЕДАКТИРОВАНИЯ ПРОЕКТА === -->
+        <section class="edit-section" style="display: none;">
+
+            <header class="edit-header">
+                <h2>Редактировать проект</h2>
+            </header>
+
+            <main class="edit-section-body">
+                <div class="edit-section-field">
+                    <div class=edit-section-name">
+                        <label>Название</label>
+                        <span id="edit_section_name"></span>
+                    </div>
+                    <div class=edit-section-description">
+                        <label>Описание</label>
+                        <span id="edit-section_description"></span>
+                    </div>
+                    <div class=edit-section-status">
+                        <label>Статус</label>
+                        <span id="edit-section_status"></span>
+                    </div>
+                    <div class=edit-section-date">
+                        <label>Дата выдачи</label>
+                        <span id="edit-section_date"></span>
+                    </div>
+                    <div class=edit-section-date-edited">
+                        <label>Дата изменения</label>
+                        <span id="edit-section_date"></span>
+                    </div>
+                    <div class=edit-section-supervisor">
+                        <label>Руководитель</label>
+                        <span id="edit-section_supervisor"></span>
+                    </div>
+                    <div class=edit-section-actions">
+                        <button id="edit-section-save-changes">Сохранить изменения</button>
+                        <button id="edit-section-discard-changes">Отмена</button>
+                    </div>
+                </div>
+            </main>
+
+        </section>
+
+
+        <!-- === СЕКЦИЯ СОЗДАНИЯ ПРОЕКТА === -->
+        <section class="create-project-section" style="display: none;">
+            <!-- === ШАПКА СЕКЦИИ СОЗДАНИЯ ПРОЕКТА === -->
+            <header class="create-project-header">
+                        <h2>Создать новый проект</h2>
+            </header>
+
+            <main class="create-project-body">
+                <form class="create-project-form">
+                    <div class="form-layout">
+                        <div class="form-left">
+                            <div class="form-group">
+                                <label for="project-name">Название*</label>
+                                    <input type="text" id="project-name" name="project-name" placeholder="Введите название проекта" required>
+                            </div>
+                    
+                        <div class="form-group">
+                            <label for="project-description">Описание</label>
+                                <textarea id="project-description" name="project-description" placeholder="Введите описание проекта" required></textarea>
+                        </div>
+                    
+                        <div class="form-group">
+                            <label for="project-status">Статус проекта*</label>
+                                <select id="project-status" name="project-status" required>
+                                    <option value="" disabled selected>Выберите статус</option>
+                                        <option value="1">Активный проект</option>
+                                        <option value="2">В процессе</option>
+                                        <option value="3">На проверке</option>
+                                        <option value="4">Выполнен</option>
+                                </select>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="date-of-issue">Дата выдачи*</label>
+                                <input type="date" id="date-of-issue" name="date-of-issue" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="date-change">Дата изменения</label>
+                            <input type="date" id="date-change" name="date-change">
+                        </div>
+                        </div>
+                    
+                        <div class="form-group">
+                            <label for="manager-id">Руководитель*</label>
+                            <input type="number" id="manager-id" name="manager-id" placeholder="Введите ID руководителя" required>
+                        </div>
+                        </div>
+                                <div class="form-right">
+                                    <div class="form-buttons">
+                                        <button type="button" id="submit">Сохранить</button>
+                                        <button type="button" id="cancel-create-project">Отмена</button>
+                                    </div>
+                                </div>
+                    </div>
+                </form>
+            </main>
+        </section>
+
+                <!-- ОТКРЫВАЕМ СЕКЦИЮ ЗАДАЧ ПРИ НАЖАТИИ НА "ЗАДАЧИ" В ШАПКЕ -->
+
+
+        <section class="tasks-section" style="display: none">
+            <main class="tasks-body">
+                <input type="search" placeholder="Поиск..."><!-- строка поиска -->
+                    <div class="columns-container-tasks"> <!--Контейнер с колонками-->
+                        <div class="column-tasks" data-status="active-tasks"><!-- Карточки активных задач -->
+                            <h2>Активные задачи</h2>
+                        <div class="column-body-tasks"><!--Разделы -->
+                    </div>
+                </div>
+                <div class="column-tasks" data-status="in_progress"><!-- Карточки задач в работе -->
+                    <h2>В процессе работы</h2>
+                    <div class="column-body-tasks">
+                    </div>
+                </div>
+                <div class="column-tasks" data-status="review"><!-- Карточки задач на проверке -->
+                    <h2>На проверке</h2>
+                    <div class="column-body-tasks">
+                    </div>
+                </div>
+                <div class="column-tasks" data-status="done"><!-- Карточки выполненных задач -->
+                    <h2>Выполнено</h2>
+                    <div class="column-body-tasks">
+                    </div>
+                </div>
+                </div>
+                <div>
+                    <button class="create-task-btn">Создать задачу</button><!--Кнопка создания задачи -->
+                </div>
+            </main>
+        </section>
+
+                <!-- === СЕКЦИЯ СОЗДАНИЯ ЗАДАЧИ === -->
+        <section class="create-task-section" style="display: none;">
+            <!-- === ШАПКА СЕКЦИИ СОЗДАНИЯ ЗАДАЧИ === -->
+            <header class="create-task-header">
+                        <h2>Создать новую задачу</h2>
+            </header>
+
+            <main class="create-task-body">
+                <form class="create-task-form">
+                    <div class="form-layout-task">
+                        <div class="form-left-task">
+                            <div class="form-group-task">
+                                <label for="task-name">Название*</label>
+                                <input type="text" id="task-name" name="task-name" placeholder="Введите название задачи" required>
+                            </div>
+                    
+                                    <div class="form-group-task">
+                                        <label for="task-description">Описание*</label>
+                                        <textarea id="task-description" name="task-description" placeholder="Введите описание задачи" required></textarea>
+                                    </div>
+                    
+                                    <div class="form-group-task">
+                                        <label for="task-status">Статус задачи*</label>
+                                            <select id="task-status" name="task-status" required>
+                                                <option value="" disabled selected>Выберите статус</option>
+                                                <option value="1">Активная задача</option>
+                                                <option value="2">В процессе</option>
+                                                <option value="3">На проверке</option>
+                                                <option value="4">Выполнена</option>
+                                            </select>
+                                    </div>
+                    
+                                    <div class="form-row-task">
+                                        <div class="form-group-task">
+                                            <label for="deadline">Дедлайн*</label>
+                                            <input type="date" id="deadline" name="deadline" required>
+                                        </div>
+                        
+                                        <div class="form-group-task">
+                                            <label for="date-of-issue">Дата выдачи</label>
+                                            <input type="date" id="date-of-issue" name="date-of-issue">
+                                        </div>
+                                    </div>
+                    
+                                    <div class="form-group-task">
+                                        <label for="task-doer">Исполнитель*</label>
+                                        <input type="number" id="task-doer" name="task-doer" placeholder="Введите ID исполнителя" required>
+                                    </div>
+                        </div>
+                        <div class="form-right-task">
+                            <div class="form-buttons-task">
+                                <button type="submit">Сохранить</button>
+                                <button type="button" id="cancel-create-task">Отмена</button>
+                            </div>
+                            <!-- Горизонтальная линия -->
+                            <div class="horizontal-line-task"></div>
+                                    <div class="form-group-task">
+                                        <label for="file" class="file-label">Прикрепить файл (по желанию)</label>
+                                            <div class="file-input-wrapper">
+                                                <input type="file" id="file" name="file" class="file-input-hidden" accept="*/*">
+                                                    <div class="file-input-container" id="file-input-container">
+                                                        <span class="file-input-text" id="file-input-text">Выберите файл</span>
+                                                        <button type="button" class="file-attach-btn" id="file-attach-btn">
+                                                            <img class="clip-icon" src="screpka.svg" alt="Прикрепить"> 
+                                                        </button>
+                                                    </div>
+                                            </div>
+                                    </div>
+                    <div class="form-group-task">
+                            <label class="priority-label">Приоритет*</label>
+                                <div class="priority-buttons">
+                                    <div class="priority-option">
+                                        <input type="radio" id="priority-high" name="priority" value="3" required>
+                                        <label for="priority-high">Высокий</label>
+                                    </div>
+                                <div class="priority-option">
+                                    <input type="radio" id="priority-medium" name="priority" value="2">
+                                    <label for="priority-medium">Средний</label>
+                                </div>
+                            <div class="priority-option">
+                                    <input type="radio" id="priority-low" name="priority" value="1">
+                                    <label for="priority-low">Низкий</label>
+                            </div>
+                                </div>
+                    </div>
+                        </div>
+                    </div>
+                </form>
+            </main>
+        </section>
+
+
+                    <!-- ОТКРЫВАЕМ СЕКЦИЮ КАНБАН ПРИ НАЖАТИИ НА "КАНБАН" В ШАПКЕ -->
+
+
+
+        <section class="kanban-section" style="display: none">
+            <main class="kanban-body">
+                        <div class="columns-container-kanban"> <!--Контейнер с колонками-->
+                        <div class="column-kanban" data-status="active-kanban"><!-- Карточки активных задач (канбан)-->
+                            <h2>Активные задачи</h2>
+                        <div class="column-body-kanban"><!--Разделы -->
+                            <div class="button-kanban">
+                            <button class="create-task-btn-kanban">+</button>
+                            </div>
+                    </div>
+                </div>
+                <div class="column-kanban" data-status="in_progress"><!-- Карточки задач в работе (канбан)-->
+                    <h2>В процессе работы</h2>
+                    <div class="column-body-kanban">
+                        <div class="button-kanban">
+                        <button class="in_progress-btn-kanban">+</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="column-kanban" data-status="review"><!-- Карточки задач на проверке (канбан)-->
+                    <h2>На проверке</h2>
+                    <div class="column-body-kanban">
+                        <div class="button-kanban">
+                        <button class="review-btn-kanban">+</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="column-kanban" data-status="done"><!-- Карточки выполненных задач (канбан)-->
+                    <h2>Выполнено</h2>
+                    <div class="column-body-kanban">
+                    </div>
+                </div>
+                </div>
+
+            </main>
+        </section>
+        <!-- === СЕКЦИЯ МОЙ ПРОФИЛЬ === -->
+        <section class="profile-section" style="display: none;">
+            <!-- === ШАПКА СЕКЦИИ ПРОФИЛЯ === -->
+            <header class="profile-header">
+                <h2>Мой профиль</h2>
+            </header>
+
+            <main class="profile-body">
+                <div class="profile-info">
+                    <div class="profile-photo">
+                        <img src="ava_default.svg" alt="Фото профиля" class="profile-img">
+                    </div>
+                    <div class="profile-details">
+                        <div class="profile-field">
+                            <label>Имя:</label>
+                            <span id="first-name"></span>
+                        </div>
+                        <div class="profile-field">
+                            <label>Фамилия:</label>
+                            <span id="last-name"></span>
+                        </div>
+                        <div class="profile-field">
+                            <label>Отчество:</label>
+                            <span id="middle-name"></span>
+                        </div>
+                        <div class="profile-field">
+                            <label>Телефон:</label>
+                            <span id="phone"></span>
+                        </div>
+                        <div class="profile-field">
+                            <label>Email:</label>
+                            <span id="email"></span>
+                        </div>
+                        <div class="profile-field">
+                            <label>Отдел:</label>
+                            <span id="department"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="profile-actions">
+                    <button id="edit-profile-btn">Редактировать профиль</button>
+                    <div class="out">
+                        <button id="logout-button">Выйти</button>
+                    </div >
+                </div>
+            </main>
+        </section>
+
+<script src="script/main.js"></script>
+</body>
+</html>

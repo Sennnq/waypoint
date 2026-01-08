@@ -1,0 +1,218 @@
+/*=============== СЕКЦИЯ ЗАДАЧ + КАРТОЧКИ ЗАДАЧ ============== */
+
+/* Секция задач */
+.tasks-section {
+    width: 100%;
+    padding: 0 20px;
+}
+
+/* Контейнер задач */
+.tasks-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    min-height: calc(100vh - 100px);
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Поисковая строка */
+.tasks-body input[type="search"] {
+    width: 100%;
+    max-width: 500px;
+    height: 30px;
+    padding: 0 16px;
+    margin: 10px 0 20px 0;
+    border: none;
+    border-radius: 20px;
+    font-size: 14px;
+    align-self: center;
+    background-color: rgba(244, 244, 244, 0.75);
+    transition: all 0.3s ease;
+    outline: none;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    font-family: 'Gotham Book', 'Open Sans', sans-serif;
+    color: rgba(29, 29, 27, 1);
+}
+
+/* Фокус на поиске — белый фон + тень */
+.tasks-body input[type="search"]:focus {
+    background-color: #ffffff;
+    box-shadow: 0 2px 8px rgba(9, 9, 9, 0.15);
+}
+
+/* Крестик в поиске — оранжевый SVG */
+.tasks-body input[type="search"]::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 20px;
+    width: 20px;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23f65700"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>');
+    background-size: contain;
+    background-repeat: no-repeat;
+    cursor: pointer;
+    margin-right: 5px;
+}
+
+/* Контейнер колонок задач */
+.columns-container-tasks {
+    display: flex;
+    gap: 73px;
+    min-width: 800px;
+    justify-content: space-between;
+    padding: 0 40px;
+}
+
+/* Колонка («Назначена», «В работе» и т.д.) */
+.column-tasks {
+    width: 250px;
+    position: relative;
+}
+
+/* Вертикальная линия между колонками */
+.column-tasks:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    right: -36.5px;
+    top: 0;
+    height: 475px;
+    width: 1px;
+    background-color: rgba(104, 100, 100, 0.29);
+}
+
+/* Заголовок колонки */
+.column-tasks h2 {
+    font-weight: 400;
+    font-size: 18px;
+    color: #f65700;
+    margin-bottom: 15px;
+    position: relative;
+    padding-bottom: 10px;
+    text-align: center;
+}
+
+/* Оранжевая линия под заголовком */
+.column-tasks h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background-color: #f65700;
+    box-shadow: 0 2px 8px rgba(166, 138, 95, 0.3);
+}
+
+/* Контейнер карточек в колонке (скроллится) */
+.column-body-tasks {
+    flex: 1;
+    overflow-y: auto;
+    padding-bottom: 20px;
+    background-color: #ffffff;
+    border-radius: 15px;
+    margin-bottom: 0.75rem;
+    min-height: auto;
+    height: auto;
+}
+
+/* Фиксированная кнопка «+ Создать задачу» */
+.create-task-btn {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 250px;
+    padding: 15px 0;
+    background-color: #f65700;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    font-weight: 500;
+    font-size: 18px;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    z-index: 1000;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.18);
+}
+
+/* Эффект при наведении на кнопку */
+.create-task-btn:hover {
+    background-color: #e05a00;
+}
+
+/* === Карточки задач === */
+/* Исправлено: было .taskt-card → .task-card */
+.task-card {
+    background-color: #F6570063;
+    border-radius: 20px;
+    padding: 1rem;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    margin-bottom: 0.75rem;
+}
+
+/* Эффект при наведении на карточку */
+.task-card:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Заголовок задачи */
+.task-card h3 {
+    margin: 0 0 0.5rem 0;
+    font-family: 'Gotham Medium', sans-serif;
+    font-size: 1rem;
+    color: #000000;
+}
+
+/* Описание задачи */
+.task-card p {
+    margin: 0 0 0.75rem 0;
+    font-size: 0.9rem;
+    color: #000000;
+    font-family: 'Gotham Book', sans-serif;
+}
+
+/* Мета: дата, приоритет и т.д. */
+.task-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+    color: #5b5f64;
+}
+
+/* Общие стили редактирования (повтор из проектов — можно вынести позже) */
+.card-header {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 0.5rem;
+}
+
+.edit-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.25rem;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.edit-btn:hover {
+    background-color: #f1f3f5;
+}
+
+.pencil-icon {
+    width: 16px;
+    height: 16px;
+    filter: invert(50%);
+}
+
+.edit-btn:hover .pencil-icon {
+    filter: invert(30%);
+}

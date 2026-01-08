@@ -1,58 +1,37 @@
-services:
-  sql-local:
-    image: postgres:15
+#docker-compose это конфигурационный файл он нужен для запуска всех контенеров которые указаны в этом файле.А так же настраивает связь меж ними
+#1 База данных
+services: #обозначения что сейчас будет описыватсья какой то сервис,в данном случае БД
+  postgres-db: # это имя сервиса
+    build: ./database #собирает образ из dockerfile "./database" значит что dockerfile лежит в папке database
+    container_name: postgres-container # Имя контейнера
     environment:
-      POSTGRES_DB: waypoint_local
-      POSTGRES_USER: user
-      POSTGRES_PASSWORD: pass
+      POSTGRES_PASSWORD: qwe123 # указываем пароль для входа
+      POSTGRES_DB: project_test #При запуске контейнера создает БД project_test
     ports:
-      - "5432:5432"
-    volumes:
-      - pgdata:/var/lib/postgresql/data
-      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql
-
-  sql:
-    image: postgres:15
-    environment:
-      POSTGRES_DB: waypoint
-      POSTGRES_USER: user
-      POSTGRES_PASSWORD: pass
+      - "5432:5432" #Устанавливаем порты первый порт - хоста , второй -контейнера , нужно для подключения к БД 
+    volumes: # подключение к хранилищу котрое находиться в корне для того что бы не потерять измениния в данных при перезапуске контейнера
+      - postgres_data:/var/lib/postgresql/data #адрес хранилща
+    networks:
+      - app-network
+  backendgo: #Описание еще одного сервиса под нозванием "backendgo"
+    build: ./backend #собирает образ из dockerfile "./backend" значит что dockerfile лежит в папке backend
     ports:
-      - "5433:5432"
-    volumes:
-      - sqldata:/var/lib/postgresql/data
-
-  backend-go:
-    build: ./backend
-    ports:
-      - "8080:8080"
-    depends_on:
-      - sql-local
-      - sql
-    environment:
-      DB_LOCAL_HOST: sql-local
-      DB_HOST: sql
-      DB_USER: user
-      DB_PASS: pass
-
-  frontend-js:
+    - "8080:8080" #Устанавливаем порты для поключения первый порт-хост , второй - контейнера
+    depends_on: # Команда depends_on говорит о зависимости одного сервиса от другого. 
+      - postgres-db # Здесь мы даем названия сервиса от которого мы зависим и ждем пока он запуститься и только потом пойдет запуск текущего сервиса
+    networks:
+      - app-network
+  front:
     build: ./frontend
-    ports:
-      - "3000:3000"
-    depends_on:
-      - backend-go
-
-  docker-global:
-    image: nginx:alpine
+    container_name: frontend_nginx
     ports:
       - "80:80"
-    volumes:
-      - ./nginx.conf:/etc/nginx/nginx.conf
     depends_on:
-      - frontend-js
-      - backend-go
-
-volumes:
-  pgdata:
-
-  sqldata:
+      - backendgo
+    networks:
+      - app-network
+volumes: # создание хранилища для данных что мы изменяем , они будут сохраняться при перезапуске контейнера 
+  postgres_data: #имя этого хранилища
+networks:                         
+  app-network:
+    driver: bridge

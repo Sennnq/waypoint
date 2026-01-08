@@ -1,0 +1,240 @@
+/*=============== СЕКЦИЯ ПРОФИЛЯ ============== */
+
+/* Секция «Мой профиль» — на всю ширину, почти на всю высоту */
+.profile-section {
+    width: 100%;
+    min-height: calc(100vh - 110px);
+    padding: 20px;
+    background: var(--bg-page);
+}
+
+/* Заголовок секции */
+.profile-header {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto 14px;
+    text-align: center;
+}
+
+.profile-header h2 {
+    font-family: 'Gotham Book', 'Open Sans', sans-serif;
+    font-size: 22px;
+    font-weight: 500;
+    color: rgba(29, 29, 27, 0.65);
+}
+
+/* Основной контент — сетка: фото слева, карточка справа */
+.profile-body {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    column-gap: 70px;
+    align-items: start;
+}
+
+/* Обёртка фото + карточки */
+.profile-info {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    column-gap: 70px;
+    align-items: start;
+}
+
+/* Аватар — круглая плашка */
+.profile-photo {
+    width: 230px;
+    height: 230px;
+    border-radius: 50%;
+    background: #eaeaea;
+    box-shadow: 0 4px 11px rgba(104, 100, 100, 0.29);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 40px auto 18px;
+    overflow: hidden;
+}
+
+/* Изображение аватара */
+.profile-img {
+    position: relative;
+    left: 30px;
+    width: 86%;
+    height: 10%;
+    object-fit: contain;
+    opacity: 0.95;
+}
+
+/* Плашка с данными */
+.profile-details {
+    position: relative;
+    margin-top: 5px;
+    background: #eaeaea;
+    border-radius: 20px;
+    box-shadow: 0 4px 11px rgba(104, 100, 100, 0.29);
+    padding: 18px 34px 34px;
+    min-height: 420px;
+    display: grid;
+    grid-template-columns: 1fr 280px;
+    column-gap: 34px;
+    row-gap: 16px;
+    grid-auto-rows: min-content;
+    align-items: start;
+}
+
+/* Поля 1–5 (Имя, Фамилия…) — левая колонка */
+.profile-details .profile-field:nth-child(-n+5) {
+    grid-column: 1;
+}
+
+/* Поле 6 (Отдел) — правая колонка, в первой строке */
+.profile-details .profile-field:nth-child(6) {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: start;
+}
+
+/* Оранжевая шапка «Основная информация» */
+.main-info {
+    grid-column: 2;
+    width: 100%;
+    height: 44px;
+    border-radius: 14px;
+    background: var(--accent);
+    color: rgba(255, 255, 255, 0.85);
+    display: flex;
+    font-family: 'Gotham Book', 'Open Sans', sans-serif;
+    font-size: 20px;
+    align-items: center;
+    padding: 0 22px;
+    box-shadow: 0 4px 10px rgba(246, 87, 0, 0.25);
+    margin-top: 30px;
+    margin-bottom: 20px;
+}
+
+/* Вертикальная линия-разделитель */
+.profile-details::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(100% - 280px - 50px);
+    width: 1px;
+    background: rgba(104, 100, 100, 0.29);
+}
+
+/* Группа: лейбл + значение */
+.profile-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+/* Лейбл */
+.profile-field label {
+    font-family: 'Gotham Book', 'Open Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    color: rgba(29, 29, 27, 0.75);
+}
+
+/* Значение (или выпадающий список) */
+.profile-field span,
+.profile-field select {
+    display: flex;
+    align-items: center;
+    height: 34px;
+    padding: 0 16px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 16px;
+    box-shadow: 0 2px 8px rgba(18, 18, 18, 0.08);
+    font-family: 'Gotham Book', 'Open Sans', sans-serif;
+    font-size: 14px;
+    color: rgba(29, 29, 27, 0.85);
+    border: none;
+    width: 100%;
+}
+
+/* Стандартный select (без стрелки) */
+.profile-field select {
+    appearance: none;
+    padding-right: 40px;
+    cursor: pointer;
+}
+
+/* Специальный стиль для «Отдел» — с точкой справа */
+.profile-details .profile-field:nth-child(6) span {
+    justify-content: space-between;
+    padding-right: 12px;
+}
+
+.profile-details .profile-field:nth-child(6) span::after {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-left: 10px;
+    flex: 0 0 auto;
+}
+
+/* Кнопки (редактировать, выйти) — слева */
+.profile-actions {
+    margin-top: 18px;
+    grid-column: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+}
+
+/* Кнопка «Редактировать профиль» */
+#edit-profile-btn {
+    position: relative;
+    top: -170px;
+    width: 230px;
+    height: 52px;
+    border: none;
+    border-radius: 14px;
+    background: var(--accent);
+    color: var(--text-light);
+    font-family: 'Gotham Book', 'Open Sans', sans-serif;
+    font-size: 20px;
+    font-weight: 500;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(246, 87, 0, 0.22);
+    transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+/* Эффекты кнопки */
+#edit-profile-btn:hover { opacity: 0.92; }
+#edit-profile-btn:active { transform: translateY(1px); }
+
+/* Обёртка для кнопки «Выйти» — центрирует */
+.profile-actions .out {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+/* Адаптив: на узких экранах — одна колонка */
+@media (max-width: 980px) {
+    .profile-body {
+        grid-template-columns: 1fr;
+        row-gap: 20px;
+    }
+    .profile-info {
+        grid-template-columns: 1fr;
+        row-gap: 20px;
+        justify-items: center;
+    }
+    .profile-details {
+        width: 100%;
+        grid-template-columns: 1fr;
+        padding-top: 74px;
+    }
+    .profile-details::after { display: none; }
+    .profile-details .profile-field:nth-child(6) { grid-column: 1; }
+    .profile-actions { grid-column: 1; }
+}
